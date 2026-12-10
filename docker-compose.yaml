@@ -26,10 +26,13 @@ services:
       - PULSE_SERVER=${PULSE_SERVER}
       - ONESTAGE_EXPOSE=true
       - BUILDING_EDITOR_EXPOSE=true
+      - LD_LIBRARY_PATH=/usr/lib/wsl/lib
+      - GALLIUM_DRIVER=d3d12
     volumes:
       - ./pytwb_ws:/root/pytwb_ws:rw
       - ./bin:/root/bin:rw
       - ./roscommon:/root/roscommon:rw
+      - /usr/lib/wsl:/usr/lib/wsl:ro
       - $HOME/.Xauthority:/root/.Xauthority
       - ./practice_ws:/root/practice_ws:rw
       - type: bind
