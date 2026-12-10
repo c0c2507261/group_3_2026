@@ -1,0 +1,45 @@
+#VRML_SIM R2025a utf8
+# 緑のドミノ（厚さ 20 mm × 幅 50 mm × 高さ 100 mm、稜を 2.5 mm 面取り）。
+# 立てた状態で、幅 50 mm の短辺方向（Y 軸方向）を TurtleBot3 Lime のグリッパー
+# （指先内面間隔 約 22〜80 mm）で挟む想定。原点 = 底面中央、Z 軸上向き。
+# 色は Coke と同じく materials/domino.png のテクスチャ（と .mtl の Kd / map_Kd）で付ける。
+# このファイルは gen_domino.py で生成。
+
+PROTO DominoGreen [
+  field SFVec3f    translation 0 0 0
+  field SFRotation rotation    0 0 1 0
+  field SFString   name        "domino_green"
+]
+{
+  Solid {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    children [
+      Shape {
+        appearance PBRAppearance {
+          baseColorMap ImageTexture {
+            url [ "./materials/domino.png" ]
+          }
+          roughness 0.5
+          metalness 0
+        }
+        geometry Mesh {
+          url [ "./meshes/domino.obj" ]
+        }
+      }
+    ]
+    boundingObject Pose {
+      translation 0 0 0.050
+      children [
+        Box {
+          size 0.020 0.050 0.100
+        }
+      ]
+    }
+    physics Physics {
+      density -1
+      mass 0.050
+    }
+  }
+}
