@@ -1,15 +1,35 @@
 <root>
     <BehaviorTree ID="test_retry">
     <Sequence name="main">
-        <SetDetector name="set coke_detector" func_name="my_dtcs.d_red" id="None"/>
-        <!-- 子が FAILURE しても最大5回までやり直す。1回でも SUCCESS なら即 SUCCESS -->
-        <Retry name="watch_until_found" num_failures="[5]">
-            <Sequence name="try_watch">
-                <Sleep name="wait" time="[1]"/>
-                <Watch name="watch_coke"/>   <!-- 見えなければ FAILURE → やり直し -->
+        <!-- 赤いドミノを最大5回探す -->
+        <SetDetector name="set red_domino_detector" func_name="my_dtcs.d_red" id="None"/>
+        <Retry name="watch_red_until_found" num_failures="[5]">
+            <Sequence name="try_watch_red">
+                <Sleep name="wait_red" time="[1]"/>
+                <Watch name="watch_red_domino"/>
             </Sequence>
         </Retry>
-        <ShowBlackboard name="show_target" key="target_pose"/>
+        <ShowBlackboard name="show_red_target" key="target_pose"/>
+
+        <!-- 青いドミノを最大5回探す -->
+        <SetDetector name="set blue_domino_detector" func_name="my_dtcs.d_blue" id="None"/>
+        <Retry name="watch_blue_until_found" num_failures="[5]">
+            <Sequence name="try_watch_blue">
+                <Sleep name="wait_blue" time="[1]"/>
+                <Watch name="watch_blue_domino"/>
+            </Sequence>
+        </Retry>
+        <ShowBlackboard name="show_blue_target" key="target_pose"/>
+
+        <!-- 緑のドミノを最大5回探す -->
+        <SetDetector name="set green_domino_detector" func_name="my_dtcs.d_green" id="None"/>
+        <Retry name="watch_green_until_found" num_failures="[5]">
+            <Sequence name="try_watch_green">
+                <Sleep name="wait_green" time="[1]"/>
+                <Watch name="watch_green_domino"/>
+            </Sequence>
+        </Retry>
+        <ShowBlackboard name="show_green_target" key="target_pose"/>
     </Sequence>
     </BehaviorTree>
 </root>

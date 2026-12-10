@@ -1,20 +1,51 @@
 <root>
     <BehaviorTree ID="bt_catch">
     <Sequence name="main">
-        <SetDetector name="set coke_detector" func_name="my_dtcs.d_red" id="None"/>
-        <Watch name="watch_coke"/>
-        <GetObjFront name="get_coke_front"/>
-        <GoToPose name="move_to_place_loc"/>
-        <ReachObj name="reach_coke"/>
-        <Open name="open"/>
-        <Pick name="pick"/>
-        <ObjectLocation name="object_location"/>
-        <Shift name="shift" target="[0.15]"/>
-        <Sleep name="sleep" time="[3]"/>
-        <Fit2 name="fit2" distance="[0.15]"/>
-        <Close name="close"/>
-        <PickUp name="pick_up"/>
-        <ArmHome name="home"/>
+        <SetDetector name="set domino_red_detector" func_name="my_dtcs.d_red" id="None"/>
+        <Watch name="watch_domino_red"/>
+        <GetObjFront name="get_domino_red_front"/>
+        <GoToPose name="move_to_domino_red"/>
+        <ReachObj name="reach_domino_red"/>
+        <Open name="open_domino_red"/>
+        <Pick name="pick_domino_red"/>
+        <ObjectLocation name="object_location_domino_red"/>
+        <Shift name="shift_domino_red" target="[0.15]"/>
+        <Sleep name="sleep_domino_red" time="[3]"/>
+        <Fit2 name="fit2_domino_red" distance="[0.15]"/>
+        <Close name="close_domino_red"/>
+        <PickUp name="pick_up_domino_red"/>
+        <ArmHome name="home_domino_red"/>
+
+        <SetDetector name="set domino_blue_detector" func_name="my_dtcs.d_blue" id="None"/>
+        <Watch name="watch_domino_blue"/>
+        <GetObjFront name="get_domino_blue_front"/>
+        <GoToPose name="move_to_domino_blue"/>
+        <ReachObj name="reach_domino_blue"/>
+        <Open name="open_domino_blue"/>
+        <Pick name="pick_domino_blue"/>
+        <ObjectLocation name="object_location_domino_blue"/>
+        <Shift name="shift_domino_blue" target="[0.15]"/>
+        <Sleep name="sleep_domino_blue" time="[3]"/>
+        <Fit2 name="fit2_domino_blue" distance="[0.15]"/>
+        <Close name="close_domino_blue"/>
+        <PickUp name="pick_up_domino_blue"/>
+        <ArmHome name="home_domino_blue"/>
+
+
+
+        <SetDetector name="set domino_green_detector" func_name="my_dtcs.d_green" id="None"/>
+        <Watch name="watch_domino_green"/><GetObjFront name="get_domino_red_front"/>
+        <GoToPose name="move_to_domino_green"/>
+        <ReachObj name="reach_domino_green"/>
+        <Open name="open_domino_green"/>
+        <Pick name="pick_domino_green"/>
+        <ObjectLocation name="object_location_domino_green"/>
+        <Shift name="shift_domino_green" target="[0.15]"/>
+        <Sleep name="sleep_domino_green" time="[3]"/>
+        <Fit2 name="fit2_domino_green" distance="[0.15]"/>
+        <Close name="close_domino_green"/>
+        <PickUp name="pick_up_domino_green"/>
+        <ArmHome name="home_domino_green"/>
     </Sequence>
     </BehaviorTree>
 </root>

@@ -1,12 +1,13 @@
 <root>
     <BehaviorTree ID="test_watch">
     <Sequence name="main">
-        <SetDetector name="set coke_detector" func_name="my_dtcs.d_red" id="None"/>
-        <Watch name="watch_coke"/>
-        <SetDetector name="set ball_detector" func_name="my_dtcs.d_orange" id="None"/>
-        <Watch name="watch_ball"/>
+        <SetDetector name="set red_domino_detector" func_name="my_dtcs.d_red" id="None"/>
+        <Watch name="watch_red_domino"/>
+        <SetDetector name="set blue_domino_detector" func_name="my_dtcs.d_blue" id="None"/>
+        <Watch name="watch_blue_domino"/>
+        <SetDetector name="set green_domino_detector" func_name="my_dtcs.d_green" id="None"/>
+        <Watch name="watch_green_domino"/>
     </Sequence>
     </BehaviorTree>
 </root>
-
 
