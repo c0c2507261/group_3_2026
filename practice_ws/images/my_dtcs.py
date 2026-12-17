@@ -52,17 +52,53 @@ def d_orange(img):
         return None
 
 def d_red(img):
-    # d_orangeをもとに自作してください。
-    # 自作する際は、下の"pass"を消して記述すること
-    pass
+    draw_img = img.copy()
+    hsv_img = cv2.cvtColor(draw_img, cv2.COLOR_BGR2HSV)
+
+    # 赤色の範囲（170〜179 と 0〜10）
+    lower = np.array([170, 128, 25])
+    upper = np.array([10, 255, 255])
+
+    mask = inRangeWrap(hsv_img, lower, upper)
+    try:
+        x, y, s = calc_centroid(mask)
+        print(f"{s=}")
+        return x, y
+    except TypeError:
+        return None
 
 def d_blue(img):
-    # 自作する際は、下の"pass"を消して記述すること
-    pass
+    draw_img = img.copy()
+    hsv_img = cv2.cvtColor(draw_img, cv2.COLOR_BGR2HSV)
+
+    # 青色の範囲（100〜135）
+    lower = np.array([100, 128, 25])
+    upper = np.array([135, 255, 255])
+
+    mask = inRangeWrap(hsv_img, lower, upper)
+    try:
+        x, y, s = calc_centroid(mask)
+        print(f"{s=}")
+        return x, y
+    except TypeError:
+        return None
 
 def d_green(img):
-    # 自作する際は、下の"pass"を消して記述すること
-    pass
+    draw_img = img.copy()
+    hsv_img = cv2.cvtColor(draw_img, cv2.COLOR_BGR2HSV)
+
+    # 緑色の範囲（40〜85）
+    lower = np.array([40, 128, 25])
+    upper = np.array([85, 255, 255])
+
+    mask = inRangeWrap(hsv_img, lower, upper)
+    try:
+        x, y, s = calc_centroid(mask)
+        print(f"{s=}")
+        return x, y
+    except TypeError:
+        return None
+
 
 def d_circle(img):
     # 画像読み込み
