@@ -1,0 +1,82 @@
+#VRML_SIM R2025a utf8
+
+PROTO test_Domino [
+  field SFVec3f    translation 0 0 0.03
+  field SFRotation rotation    0 1 0 0
+  field SFString   name        "domino"
+  field SFColor    color       0.96 0.92 0.81
+]
+{
+  Solid {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    contactMaterial "domino"
+    children [
+      Shape {
+        appearance PBRAppearance {
+          baseColor IS color
+          roughness 0.65
+          metalness 0
+        }
+        geometry DEF DOMINO_BODY Box {
+          size 0.014 0.04 0.06
+        }
+      }
+      # Recesses and the dividing line are visual; the sides remain flat for grasping.
+      Pose {
+        translation -0.00705 0 0
+        children [
+          Shape {
+            appearance DEF INK PBRAppearance {
+              baseColor 0.12 0.18 0.22
+              roughness 0.9
+              metalness 0
+            }
+            geometry Box {
+              size 0.00015 0.034 0.001
+            }
+          }
+        ]
+      }
+      Transform {
+        translation -0.00705 0 0.015
+        scale 0.00015 0.0025 0.0025
+        children [
+          Shape {
+            appearance USE INK
+            geometry DEF PIP Sphere {
+              radius 1
+              subdivision 2
+            }
+          }
+        ]
+      }
+      Transform {
+        translation -0.00705 -0.009 -0.009
+        scale 0.00015 0.0025 0.0025
+        children [
+          Shape {
+            appearance USE INK
+            geometry USE PIP
+          }
+        ]
+      }
+      Transform {
+        translation -0.00705 0.009 -0.021
+        scale 0.00015 0.0025 0.0025
+        children [
+          Shape {
+            appearance USE INK
+            geometry USE PIP
+          }
+        ]
+      }
+    ]
+    boundingObject USE DOMINO_BODY
+    physics Physics {
+      density -1
+      mass 0.016
+    }
+  }
+}

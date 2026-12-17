@@ -1,0 +1,212 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "../../webots_ws/src/turtlebot3_lime_webots/protos/Turtlebot3Lime.proto"
+EXTERNPROTO "../objects/Domino/test_Domino.proto"
+
+WorldInfo {
+  title "TurtleBot3 Lime Domino Demo"
+  basicTimeStep 4
+  coordinateSystem "ENU"
+  contactProperties [
+    ContactProperties {
+      material1 "domino"
+      material2 "default"
+      coulombFriction [ 2.5 ]
+      bounce 0
+      softCFM 0.00001
+    }
+    ContactProperties {
+      material1 "domino"
+      material2 "domino_bench"
+      coulombFriction [ 0.85 ]
+      bounce 0
+    }
+    ContactProperties {
+      material1 "domino"
+      material2 "domino"
+      coulombFriction [ 0.65 ]
+      bounce 0
+    }
+    ContactProperties {
+      material1 "domino"
+      material2 "domino_guide"
+      coulombFriction [ 0.1 ]
+      bounce 0
+    }
+  ]
+}
+Viewpoint {
+  fieldOfView 0.72
+  orientation 0.851377 0.302579 0.428490 1.384853
+  position 0.59 -0.65 0.43
+}
+Background {
+  skyColor [ 0.69 0.74 0.77 ]
+}
+DirectionalLight {
+  ambientIntensity 0.45
+  direction -0.6 0.35 -1
+  intensity 1.1
+  castShadows TRUE
+}
+Solid {
+  name "floor"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.52 0.57 0.61
+        roughness 1
+        metalness 0
+      }
+      geometry DEF FLOOR Plane {
+        size 4 4
+      }
+    }
+  ]
+  boundingObject USE FLOOR
+}
+Solid {
+  name "bench support"
+  translation 0.195 -0.1725 0.05
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.24 0.33 0.38
+        roughness 0.85
+        metalness 0
+      }
+      geometry DEF BENCH_SUPPORT Box {
+        size 0.100 0.295 0.100
+      }
+    }
+  ]
+  boundingObject USE BENCH_SUPPORT
+}
+Solid {
+  name "bench top"
+  translation 0.19 -0.1725 0.106
+  contactMaterial "domino_bench"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.72 0.78 0.76
+        roughness 0.9
+        metalness 0
+      }
+      geometry DEF BENCH_TOP Box {
+        size 0.110 0.325 0.012
+      }
+    }
+  ]
+  boundingObject USE BENCH_TOP
+}
+DEF STACK_SURFACE Solid {
+  name "stack platform"
+  translation 0.177 0.068 0.016
+  contactMaterial "domino_bench"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.38 0.46 0.51
+        roughness 0.9
+        metalness 0
+      }
+      geometry DEF STACK_PLATFORM Box {
+        size 0.084 0.076 0.032
+      }
+    }
+  ]
+  boundingObject USE STACK_PLATFORM
+}
+# End guides leave both sides of the stack open for the fingers.
+Solid {
+  name "stack near guide"
+  translation 0.1355 0.068 0.056
+  contactMaterial "domino_guide"
+  children [
+    DEF STACK_GUIDE Shape {
+      appearance PBRAppearance {
+        baseColor 0.38 0.46 0.51
+        roughness 0.85
+        metalness 0
+      }
+      geometry DEF GUIDE_BOX Box {
+        size 0.001 0.024 0.048
+      }
+    }
+  ]
+  boundingObject USE GUIDE_BOX
+}
+Solid {
+  name "stack far guide"
+  translation 0.2015 0.068 0.056
+  contactMaterial "domino_guide"
+  children [ USE STACK_GUIDE ]
+  boundingObject USE GUIDE_BOX
+}
+# Painted positions are slightly above the work surface and have no collision geometry.
+Pose {
+  translation 0.155 -0.132 0.1121
+  children [
+    DEF ROW_MARK Shape {
+      appearance PBRAppearance {
+        baseColor 0.23 0.46 0.46
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.046 0.016 0.0001
+      }
+    }
+  ]
+}
+Pose {
+  translation 0.155 -0.162 0.1121
+  children [ USE ROW_MARK ]
+}
+Pose {
+  translation 0.155 -0.192 0.1121
+  children [ USE ROW_MARK ]
+}
+Pose {
+  translation 0.155 -0.222 0.1121
+  children [ USE ROW_MARK ]
+}
+Pose {
+  translation 0.155 -0.252 0.1121
+  children [ USE ROW_MARK ]
+}
+DEF LIME Turtlebot3Lime {
+  translation 0 0 0.002
+  supervisor TRUE
+  controller "domino_demo"
+}
+# The pile is stacked flat, with a small offset between each piece.
+DEF DOMINO_1 test_Domino {
+  translation 0.168 0.068 0.0392
+  rotation 0 1 0 1.57079632679
+  name "domino 1"
+  color 0.93 0.60 0.39
+}
+DEF DOMINO_2 test_Domino {
+  translation 0.167 0.069 0.0534
+  rotation 0 1 0 1.57079632679
+  name "domino 2"
+}
+DEF DOMINO_3 test_Domino {
+  translation 0.169 0.068 0.0676
+  rotation 0 1 0 1.57079632679
+  name "domino 3"
+  color 0.64 0.84 0.81
+}
+DEF DOMINO_4 test_Domino {
+  translation 0.170 0.067 0.0818
+  rotation 0 1 0 1.57079632679
+  name "domino 4"
+}
+DEF DOMINO_5 test_Domino {
+  translation 0.168 0.068 0.096
+  rotation 0 1 0 1.57079632679
+  name "domino 5"
+  color 0.64 0.84 0.81
+}

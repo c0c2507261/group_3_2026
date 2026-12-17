@@ -1,0 +1,103 @@
+#!/bin/bash
+
+workspace_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd) || exit 1
+world_file="$workspace_dir/practice_ws/worlds/test_domino_demo.wbt"
+webots=("${WEBOTS_HOME:-/usr/local/webots}/webots")
+mode=(--mode=realtime)
+interactive=0
+demo_drop=0
+model=
+export DOMINO_CHECK=0
+
+while (( $# )); do
+    case "$1" in
+        --check)
+            export DOMINO_CHECK=1
+            mode=(--batch --mode=fast --minimize --no-rendering)
+            ;;
+        --interactive)
+            interactive=1
+            ;;
+        --model)
+            if [[ -z ${2:-} || $2 == --* ]]; then
+                echo "--model requires an Ollama model name" >&2
+                exit 2
+            fi
+            model=$2
+            shift
+            ;;
+        --demo-drop)
+            demo_drop=1
+            ;;
+        --server)
+            webots=(vglrun "${WEBOTS_HOME:-/usr/local/webots}/webots")
+            ;;
+        -h|--help)
+            echo "Usage: $(basename -- "$0") [--check] [--server] [--interactive [--model MODEL] [--demo-drop]]"
+            exit 0
+            ;;
+        *)
+            echo "Unknown option: $1" >&2
+            exit 2
+            ;;
+    esac
+    shift
+done
+
+launch=("${webots[@]}" "${mode[@]}" --stdout --stderr "$world_file")
+if (( ! interactive )); then
+    if [[ -n $model ]] || (( demo_drop )); then
+        echo "--model and --demo-drop require --interactive" >&2
+        exit 2
+    fi
+    unset DOMINO_COMMAND_PIPE
+    exec "${launch[@]}"
+fi
+
+if [[ -n $model ]]; then
+    export DOMINO_OLLAMA_MODEL="$model"
+fi
+export DOMINO_DEMO_DROP="$demo_drop"
+
+pipe_dir=$(mktemp -d "${TMPDIR:-/tmp}/domino-cli.XXXXXXXX") || exit 1
+export DOMINO_COMMAND_PIPE="$pipe_dir/commands"
+input_pid=
+webots_pid=
+
+cleanup() {
+    if [[ -n $input_pid ]]; then
+        kill "$input_pid" 2>/dev/null || true
+        wait "$input_pid" 2>/dev/null || true
+    fi
+    if [[ -n $webots_pid ]]; then
+        kill -- "-$webots_pid" 2>/dev/null || kill "$webots_pid" 2>/dev/null || true
+        wait "$webots_pid" 2>/dev/null || true
+    fi
+    rm -f -- "$DOMINO_COMMAND_PIPE"
+    rmdir -- "$pipe_dir"
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+mkfifo -- "$DOMINO_COMMAND_PIPE" || exit 1
+# Keep the FIFO open while Webots starts so piped commands and EOF stay queued.
+exec {fifo_fd}<>"$DOMINO_COMMAND_PIPE" || exit 1
+(
+    while IFS= read -r line || [[ -n $line ]]; do
+        printf '%s\n' "$line" >&"$fifo_fd" || exit 1
+    done
+    printf '\0\n' >&"$fifo_fd"
+) <&0 &
+input_pid=$!
+
+# Use a separate process group so Ctrl+C can stop Webots and its controllers.
+(
+    exec {fifo_fd}>&-
+    exec setsid -- "${launch[@]}"
+) </dev/null &
+webots_pid=$!
+status=0
+wait "$webots_pid" || status=$?
+webots_pid=
+exit "$status"
