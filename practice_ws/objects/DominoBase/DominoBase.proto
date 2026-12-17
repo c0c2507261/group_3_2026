@@ -1,0 +1,67 @@
+#VRML_SIM R2025a utf8
+# ドミノ倒し用の台座（210 x 90 x 5 mm、ダークグレー）。
+# ドミノ（20 x 50 x 100 mm）を X 方向に 60 mm 間隔で一列に置く。
+# 手前（-X）から R・G・B。R を +X へ押すと R→G→B と倒れる。
+# 色板: 50 x 60 mm。両側（Y）にレール（厚さ 5 mm、色板上面から高さ 10 mm）、
+# ドミノとのすき間は片側 5 mm。レールは倒れる方向（X）をふさがない。
+# 幅 90 mm は Lime の左右の車輪の内側間隔より狭く、車輪は台座の外を通る。
+# 原点 = 底面中央、Z 上向き。ロボットは -X 側から +X 向きに近づく。
+# ドミノを置く位置（底面中央、台座座標 [m]）:
+#   R (-0.060, 0, 0.006)  G (0, 0, 0.006)  B (0.060, 0, 0.006)
+# 物理なし（静的な Solid）。このファイルは gen_domino_base.py で生成。
+
+PROTO DominoBase [
+  field SFVec3f    translation 0 0 0
+  field SFRotation rotation    0 0 1 0
+  field SFString   name        "domino_base"
+]
+{
+  Solid {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    children [
+      Shape {
+        appearance PBRAppearance {
+          baseColorMap ImageTexture {
+            url [ "./materials/domino_base.png" ]
+            filtering 0
+          }
+          roughness 0.7
+          metalness 0
+        }
+        geometry Mesh {
+          url [ "./meshes/domino_base.obj" ]
+        }
+      }
+    ]
+    boundingObject Group {
+      children [
+        Pose {
+          translation 0.0000 0.0000 0.0025
+          children [ Box { size 0.2100 0.0900 0.0050 } ]
+        }
+        Pose {
+          translation -0.0600 0.0000 0.0055
+          children [ Box { size 0.0500 0.0600 0.0010 } ]
+        }
+        Pose {
+          translation 0.0000 0.0000 0.0055
+          children [ Box { size 0.0500 0.0600 0.0010 } ]
+        }
+        Pose {
+          translation 0.0600 0.0000 0.0055
+          children [ Box { size 0.0500 0.0600 0.0010 } ]
+        }
+        Pose {
+          translation 0.0000 -0.0325 0.0105
+          children [ Box { size 0.2100 0.0050 0.0110 } ]
+        }
+        Pose {
+          translation 0.0000 0.0325 0.0105
+          children [ Box { size 0.2100 0.0050 0.0110 } ]
+        }
+      ]
+    }
+  }
+}

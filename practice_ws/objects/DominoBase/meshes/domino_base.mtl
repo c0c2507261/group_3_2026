@@ -1,0 +1,45 @@
+newmtl Base
+Ka 1 1 1
+Kd 1.000000 1.000000 1.000000
+Ks 0.1 0.1 0.1
+Ni 1
+d 1
+illum 2
+map_Kd ../materials/domino_base.png
+
+newmtl Rail
+Ka 1 1 1
+Kd 1.000000 1.000000 1.000000
+Ks 0.1 0.1 0.1
+Ni 1
+d 1
+illum 2
+map_Kd ../materials/domino_base.png
+
+newmtl R
+Ka 1 1 1
+Kd 1.000000 0.000000 0.000000
+Ks 0.1 0.1 0.1
+Ni 1
+d 1
+illum 2
+map_Kd ../materials/domino_base.png
+
+newmtl G
+Ka 1 1 1
+Kd 0.000000 1.000000 0.000000
+Ks 0.1 0.1 0.1
+Ni 1
+d 1
+illum 2
+map_Kd ../materials/domino_base.png
+
+newmtl B
+Ka 1 1 1
+Kd 0.000000 0.000000 1.000000
+Ks 0.1 0.1 0.1
+Ni 1
+d 1
+illum 2
+map_Kd ../materials/domino_base.png
+
