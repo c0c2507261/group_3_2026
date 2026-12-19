@@ -2,13 +2,11 @@
     <BehaviorTree ID="domino_red">
         <Sequence name="main">
 
-        <!-- 先にドミノの方を向く（x, y, 角度[度]） -->
-            <SetDestination name="turn_to_domino" value="[(-2.7, 0.4, 180)]"/>
-            <GoToPose name="move_to_domino"/>
+        <!-- ARマーカーが見える位置に移動-->
+            <SetDestination name="move_to_walk" value="[(-2.0, 1.5, 180)]"/>
+            <GoToPose name="go_to_view"/>
 
-        <!-- ============================================================== -->
         <!-- 1.1 赤のドミノを取る                                           -->
-        <!-- ============================================================== -->
             <SetDetector name="set_red_domino" func_name="my_dtcs.d_red" id="None"/>
             <Watch name="watch_red_domino"/>
             <GetObjFront name="get_red_domino_front"/>
@@ -24,11 +22,10 @@
             <PickUp name="pick_up"/>
             <ArmHome name="home_1"/>
 
-        <!-- ============================================================== -->
-        <!-- 1.2 台座が見える座標 (3.1, 0.0) へ移動し、赤い台座を認識して置く -->
-        <!-- ============================================================== -->
-        <!-- 台座が見える座標 (3.1, 0.0, 0) へ移動する -->
-            <SetDestination name="set_view_base" value="[(3.1, 0.0, 0)]"/>
+        <!-- 1.2 台座が見える座標へ移動し、赤い台座を認識して置く -->
+ 
+        <!-- 台座が見える座標へ移動する -->
+            <SetDestination name="set_view_base" value="[(3.36, 1.37, 0)]"/>
             <GoToPose name="move_to_view_base"/>
 
         <!-- カメラで「赤い台座」を認識する -->
@@ -36,10 +33,10 @@
             <Watch name="watch_red_base"/>
 
         <!-- 認識した台座の手前まで移動し、距離を詰めて置く -->
-            <GetObjFront name="get_red_base_front"/>
-            <GoToPose name="move_to_red_base"/>
-            <ReachObj name="reach_red_base"/>
-            <Shift name="shift_to_base" target="[0.25]"/>
+            <!-- <GetObjFront name="get_red_base_front"/>
+            <GoToPose name="move_to_red_base"/> -->
+            <!-- <ReachObj name="reach_red_base"/> -->
+            <Shift name="shift_to_base" target="[0.13]"/>
             <Place name="place_red"/>
             <ArmHome name="home_2"/>
 
