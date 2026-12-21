@@ -1,0 +1,382 @@
+<?xml version="1.0" ?>
+<sdf version="1.7">
+  <world name="building_editor_world">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"></plugin>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"></plugin>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"></plugin>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_0">
+      <static>true</static>
+      <pose>5.9260 1.4837 0.5000 0 0 1.581665</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.9967 0.1000 1.0000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.9967 0.1000 1.0000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_1">
+      <static>true</static>
+      <pose>-5.5028 1.5519 0.5000 0 0 -1.559927</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.9967 0.1000 1.0000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.9967 0.1000 1.0000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_2">
+      <static>true</static>
+      <pose>-3.7516 3.1660 0.5000 0 0 -2.831576</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>3.7823 0.1000 1.0000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>3.7823 0.1000 1.0000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_3">
+      <static>true</static>
+      <pose>-0.0035 3.8160 0.5000 0 0 0.026940</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>3.2527 0.1000 1.0000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>3.2527 0.1000 1.0000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_4">
+      <static>true</static>
+      <pose>3.8856 3.1491 0.5000 0 0 2.833630</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>4.6890 0.1000 1.0000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>4.6890 0.1000 1.0000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_5">
+      <static>true</static>
+      <pose>-1.9019 3.7625 0.5000 0 0 0.035699</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.5455 0.1000 1.0000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.5455 0.1000 1.0000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_6">
+      <static>true</static>
+      <pose>-4.1593 -0.1589 0.5000 0 0 2.652129</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>2.8654 0.1000 1.0000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.8654 0.1000 1.0000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_7">
+      <static>true</static>
+      <pose>-0.6725 -0.8471 0.5000 0 0 -0.006593</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>4.4295 0.1000 1.0000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>4.4295 0.1000 1.0000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_8">
+      <static>true</static>
+      <pose>3.8477 -0.1930 0.5000 0 0 0.314002</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>4.3931 0.1000 1.0000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>4.3931 0.1000 1.0000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_9">
+      <static>true</static>
+      <pose>-0.0274 1.6625 0.5000 0 0 -0.674050</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>2.4139 0.1000 1.0000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.4139 0.1000 1.0000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_10">
+      <static>true</static>
+      <pose>0.0020 1.6999 0.5000 0 0 -2.426784</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>2.2497 0.1000 1.0000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.2497 0.1000 1.0000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_11">
+      <static>true</static>
+      <pose>1.6504 -0.8666 0.5000 0 0 -0.044988</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.2165 0.1000 1.0000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.2165 0.1000 1.0000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="obj_0_DominoBase">
+      <pose>3.6124 1.4441 0.0000 0 0 0.000000</pose>
+      <static>true</static>
+      <link name="link">
+        <visual name="visual_0"><pose>0.0000 0.0000 0.0000 0 0 0</pose><geometry><mesh><uri>file:///root/practice_ws/objects/DominoBase/meshes/domino_base.obj</uri><scale>1 1 1</scale></mesh></geometry></visual>
+        <collision name="collision_box"><pose>0 0 0.0080 0 0 0</pose><geometry><box><size>0.21 0.09 0.016</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="obj_1_DominoGreen">
+      <pose>-4.0835 1.4611 0.0000 0 0 0.000000</pose>
+      <link name="link">
+        <inertial><pose>0 0 0.0500 0 0 0</pose><mass>0.05</mass><inertia><ixx>5.208e-5</ixx><iyy>4.333e-5</iyy><izz>1.208e-5</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+        <visual name="visual_0"><pose>0.0000 0.0000 0.0000 0 0 0</pose><geometry><mesh><uri>file:///root/practice_ws/objects/DominoGreen/meshes/domino.obj</uri><scale>1 1 1</scale></mesh></geometry></visual>
+        <collision name="collision_box"><pose>0 0 0.0500 0 0 0</pose><geometry><box><size>0.02 0.05 0.1</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="obj_2_DominoRed">
+      <pose>-3.2724 1.4611 0.0000 0 0 0.000000</pose>
+      <link name="link">
+        <inertial><pose>0 0 0.0500 0 0 0</pose><mass>0.05</mass><inertia><ixx>5.208e-5</ixx><iyy>4.333e-5</iyy><izz>1.208e-5</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+        <visual name="visual_0"><pose>0.0000 0.0000 0.0000 0 0 0</pose><geometry><mesh><uri>file:///root/practice_ws/objects/DominoRed/meshes/domino.obj</uri><scale>1 1 1</scale></mesh></geometry></visual>
+        <collision name="collision_box"><pose>0 0 0.0500 0 0 0</pose><geometry><box><size>0.02 0.05 0.1</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="obj_3_DominoBlue">
+      <pose>-4.7871 1.4611 0.0000 0 0 0.000000</pose>
+      <link name="link">
+        <inertial><pose>0 0 0.0500 0 0 0</pose><mass>0.05</mass><inertia><ixx>5.208e-5</ixx><iyy>4.333e-5</iyy><izz>1.208e-5</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+        <visual name="visual_0"><pose>0.0000 0.0000 0.0000 0 0 0</pose><geometry><mesh><uri>file:///root/practice_ws/objects/DominoBlue/meshes/domino.obj</uri><scale>1 1 1</scale></mesh></geometry></visual>
+        <collision name="collision_box"><pose>0 0 0.0500 0 0 0</pose><geometry><box><size>0.02 0.05 0.1</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="spawn">
+      <static>true</static>
+      <pose>0.0000 0.0000 0 0 0 0.000000</pose>
+    </model>
+  </world>
+  <!-- building_editor_state:v1 eyJ2ZXJzaW9uIjoxLCJzZXR0aW5ncyI6eyJncmlkU2l6ZSI6IjEiLCJ3YWxsVGhpY2tuZXNzIjoiMC4xIiwid2FsbEhlaWdodCI6IjEiLCJkb29ySGVpZ2h0IjoiMiJ9LCJ3YWxscyI6W3sieDEiOjYuMDA0NDA1MzA5NDk3NTU1LCJ5MSI6LTAuOTcwNTkwOTI3NDI5MzE0MSwieDIiOjUuOTgyNzAzODQ3Mzk3MzE5LCJ5MiI6MS4wMjU5NDM1ODU3OTIzNjQ3LCJ0aGlja25lc3MiOjAuMX0seyJ4MSI6LTUuNDQ2MDY4NDAzODYyMDYsInkxIjoxLjA5NDA4ODkwMTYyNjc2MDUsIngyIjotNS40MjQzNjY5NDE3NjE4MjQsInkyIjotMC45MDI0NDU2MTE1OTQ5MTgyLCJ0aGlja25lc3MiOjAuMX0seyJ4MSI6LTEuODgyOTgyMjk5MjcwOTI1OCwieTEiOjIuMjg2OTIxNjY2NzAyMDQwMiwieDIiOi01LjQ4NTAwODU4NDMzODg1OCwieTIiOjEuMTMzMDI5MDgyMTAzNTU4NSwidGhpY2tuZXNzIjowLjF9LHsieDEiOi0xLjU2MTcyNTgxMDMzNzM0NDYsInkxIjoyLjMxNjEyNjgwMjA1OTYzODQsIngyIjoxLjY4OTc3OTI1OTQ3NTI2NTIsInkyIjoyLjQwMzc0MjIwODEzMjQzMzMsInRoaWNrbmVzcyI6MC4xfSx7IngxIjo2LjE4NzM3MDEwNDU0NTQwMywieTEiOjAuOTgyNDI1NjIwNzI5MzE2MywieDIiOjEuNzE4OTg0Mzk0ODMyODYzNiwieTIiOjIuNDAzNzQyMjA4MTMyNDMzMywidGhpY2tuZXNzIjowLjF9LHsieDEiOi0yLjEwNjg4ODMzNzAxMjUxMjcsInkxIjoyLjI5NjY1NjcxMTgyMTIzOTMsIngyIjotMS41NjE3MjU4MTAzMzczNDQ2LCJ5MiI6Mi4zMTYxMjY4MDIwNTk2Mzg0LCJ0aGlja25lc3MiOjAuMX0seyJ4MSI6LTIuODI3MjgxNjc1ODMzMjcwNCwieTEiOi0yLjI4ODU0OTUzOTMyMTY5MjQsIngyIjotNS4zNTYyMjE2MjU5Mjc0MjgsInkyIjotMC45NDEzODU3OTIwNzE3MTU5LCJ0aGlja25lc3MiOjAuMX0seyJ4MSI6LTIuODE5NjIzODE4MTEzNzY4LCJ5MSI6LTIuMjg4NTQ5NTM5MzIxNjkyNCwieDIiOjEuNjA5ODIxNzExMTIxOTcyOCwieTIiOi0yLjMxNzc1NDY3NDY3OTI5MSwidGhpY2tuZXNzIjowLjF9LHsieDEiOjEuODI2MDY5ODkxMTQ0MDU3NCwieTEiOi0yLjMyNzQ4OTcxOTc5ODQ5LCJ4MiI6Ni4wMDQ0MDUzMDk0OTc1NTUsInkyIjotMC45NzA1OTA5Mjc0MjkzMTQxLCJ0aGlja25lc3MiOjAuMX0seyJ4MSI6LTAuOTAyODI5MTQ4NDQzNzQ0NSwieTEiOjAuOTU5Nzg1MTMxNDQ4Nzk2OCwieDIiOjAuOTgzMTQ2MDgzNDM1MTU4MywieTIiOi0wLjU0Njg1Nzk3MTYzODU5ODYsInRoaWNrbmVzcyI6MC4xfSx7IngxIjowLjkxOTAzMzYxMDk2MzM1NDIsInkxIjowLjk4MTE1NTk1NTYwNjA2NDcsIngyIjotMC43Nzk5NDY5MDk1Mzk0NTMzLCJ5MiI6LTAuNDkzNDMwOTExMjQ1NDI4NSwidGhpY2tuZXNzIjowLjF9LHsieDEiOjEuNjA5ODIxNzExMTIxOTcyOCwieTEiOi0yLjMxNzc1NDY3NDY3OTI5MSwieDIiOjEuODI2MDY5ODkxMTQ0MDU3NCwieTIiOi0yLjMyNzQ4OTcxOTc5ODQ5LCJ0aGlja25lc3MiOjAuMX1dLCJkb29ycyI6W10sIm9iamVjdHMiOlt7ImlkIjoxLCJvd25lciI6ImxvY2FsIiwibmFtZSI6IkRvbWlub0Jhc2UiLCJ4IjozLjY4LCJ5IjotMC4wMTE5OTk5Njk0ODI0MjE4NzQsInoiOjAsInlhdyI6MCwibWVzaFBhdGgiOm51bGwsIm1lc2hVcmwiOm51bGwsIm10bFVybCI6bnVsbCwidGV4dHVyZVBhdGhzIjpbXSwidGV4dHVyZVVybHMiOltdLCJmb290cHJpbnQiOnsid2lkdGgiOjAuMjEsImRlcHRoIjowLjA5LCJoZWlnaHQiOjAuMDE2LCJ6X29mZnNldCI6MH0sImJhc2VDb2xvciI6bnVsbCwic2NhbGUiOlsxLDEsMV0sImxvY2FsIjp7ImRpciI6Ii9yb290L3ByYWN0aWNlX3dzL29iamVjdHMvRG9taW5vQmFzZSIsInNoYXBlcyI6W3sidHlwZSI6Im1lc2giLCJzY2FsZSI6WzEsMSwxXSwicG9zIjpbMCwwLDBdLCJjb2xvciI6bnVsbCwibWVzaF9wYXRoIjoiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9Eb21pbm9CYXNlL21lc2hlcy9kb21pbm9fYmFzZS5vYmoiLCJtZXNoX3VybCI6Ii9sb2NhbF9vYmplY3RzLzAvRG9taW5vQmFzZS9tZXNoZXMvZG9taW5vX2Jhc2Uub2JqIiwibXRsX3VybCI6Ii9sb2NhbF9vYmplY3RzLzAvRG9taW5vQmFzZS9tZXNoZXMvZG9taW5vX2Jhc2UubXRsIiwidGV4dHVyZV9wYXRoIjoiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9Eb21pbm9CYXNlL21hdGVyaWFscy9kb21pbm9fYmFzZS5wbmciLCJ0ZXh0dXJlX3VybCI6Ii9sb2NhbF9vYmplY3RzLzAvRG9taW5vQmFzZS9tYXRlcmlhbHMvZG9taW5vX2Jhc2UucG5nIn1dLCJtYXNzIjowLCJzZGZfaW5uZXIiOm51bGwsInNkZl96X29mZnNldCI6MCwicHJvdG9fcGF0aCI6Ii9yb290L3ByYWN0aWNlX3dzL29iamVjdHMvRG9taW5vQmFzZS9Eb21pbm9CYXNlLnByb3RvIiwicHJvdG9fbmFtZSI6IkRvbWlub0Jhc2UiLCJwcm90b19maWVsZHMiOlsidHJhbnNsYXRpb24iLCJyb3RhdGlvbiIsIm5hbWUiXSwicHJvdG9fel9vZmZzZXQiOjB9fSx7ImlkIjoyLCJvd25lciI6ImxvY2FsIiwibmFtZSI6IkRvbWlub0dyZWVuIiwieCI6LTQuMDE1OTgzNjgyNjQzMTc1LCJ5IjowLjAwNTA1ODM4MTM1NDAyNDc0MSwieiI6MCwieWF3IjowLCJtZXNoUGF0aCI6bnVsbCwibWVzaFVybCI6bnVsbCwibXRsVXJsIjpudWxsLCJ0ZXh0dXJlUGF0aHMiOltdLCJ0ZXh0dXJlVXJscyI6W10sImZvb3RwcmludCI6eyJ3aWR0aCI6MC4wMiwiZGVwdGgiOjAuMDUsImhlaWdodCI6MC4xLCJ6X29mZnNldCI6MH0sImJhc2VDb2xvciI6bnVsbCwic2NhbGUiOlsxLDEsMV0sImxvY2FsIjp7ImRpciI6Ii9yb290L3ByYWN0aWNlX3dzL29iamVjdHMvRG9taW5vR3JlZW4iLCJzaGFwZXMiOlt7InR5cGUiOiJtZXNoIiwic2NhbGUiOlsxLDEsMV0sInBvcyI6WzAsMCwwXSwiY29sb3IiOm51bGwsIm1lc2hfcGF0aCI6Ii9yb290L3ByYWN0aWNlX3dzL29iamVjdHMvRG9taW5vR3JlZW4vbWVzaGVzL2RvbWluby5vYmoiLCJtZXNoX3VybCI6Ii9sb2NhbF9vYmplY3RzLzAvRG9taW5vR3JlZW4vbWVzaGVzL2RvbWluby5vYmoiLCJtdGxfdXJsIjoiL2xvY2FsX29iamVjdHMvMC9Eb21pbm9HcmVlbi9tZXNoZXMvZG9taW5vLm10bCIsInRleHR1cmVfcGF0aCI6Ii9yb290L3ByYWN0aWNlX3dzL29iamVjdHMvRG9taW5vR3JlZW4vbWF0ZXJpYWxzL2RvbWluby5wbmciLCJ0ZXh0dXJlX3VybCI6Ii9sb2NhbF9vYmplY3RzLzAvRG9taW5vR3JlZW4vbWF0ZXJpYWxzL2RvbWluby5wbmcifV0sIm1hc3MiOjAuMDUsInNkZl9pbm5lciI6bnVsbCwic2RmX3pfb2Zmc2V0IjowLCJwcm90b19wYXRoIjoiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9Eb21pbm9HcmVlbi9Eb21pbm9HcmVlbi5wcm90byIsInByb3RvX25hbWUiOiJEb21pbm9HcmVlbiIsInByb3RvX2ZpZWxkcyI6WyJ0cmFuc2xhdGlvbiIsInJvdGF0aW9uIiwibmFtZSJdLCJwcm90b196X29mZnNldCI6MH19LHsiaWQiOjMsIm93bmVyIjoibG9jYWwiLCJuYW1lIjoiRG9taW5vUmVkIiwieCI6LTMuMjA0ODc1ODYyMDcyOTQ2MywieSI6MC4wMDUwNTgzODEzNTQwMjQ3NDEsInoiOjAsInlhdyI6MCwibWVzaFBhdGgiOm51bGwsIm1lc2hVcmwiOm51bGwsIm10bFVybCI6bnVsbCwidGV4dHVyZVBhdGhzIjpbXSwidGV4dHVyZVVybHMiOltdLCJmb290cHJpbnQiOnsid2lkdGgiOjAuMDIsImRlcHRoIjowLjA1LCJoZWlnaHQiOjAuMSwiel9vZmZzZXQiOjB9LCJiYXNlQ29sb3IiOm51bGwsInNjYWxlIjpbMSwxLDFdLCJsb2NhbCI6eyJkaXIiOiIvcm9vdC9wcmFjdGljZV93cy9vYmplY3RzL0RvbWlub1JlZCIsInNoYXBlcyI6W3sidHlwZSI6Im1lc2giLCJzY2FsZSI6WzEsMSwxXSwicG9zIjpbMCwwLDBdLCJjb2xvciI6bnVsbCwibWVzaF9wYXRoIjoiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9Eb21pbm9SZWQvbWVzaGVzL2RvbWluby5vYmoiLCJtZXNoX3VybCI6Ii9sb2NhbF9vYmplY3RzLzAvRG9taW5vUmVkL21lc2hlcy9kb21pbm8ub2JqIiwibXRsX3VybCI6Ii9sb2NhbF9vYmplY3RzLzAvRG9taW5vUmVkL21lc2hlcy9kb21pbm8ubXRsIiwidGV4dHVyZV9wYXRoIjoiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9Eb21pbm9SZWQvbWF0ZXJpYWxzL2RvbWluby5wbmciLCJ0ZXh0dXJlX3VybCI6Ii9sb2NhbF9vYmplY3RzLzAvRG9taW5vUmVkL21hdGVyaWFscy9kb21pbm8ucG5nIn1dLCJtYXNzIjowLjA1LCJzZGZfaW5uZXIiOm51bGwsInNkZl96X29mZnNldCI6MCwicHJvdG9fcGF0aCI6Ii9yb290L3ByYWN0aWNlX3dzL29iamVjdHMvRG9taW5vUmVkL0RvbWlub1JlZC5wcm90byIsInByb3RvX25hbWUiOiJEb21pbm9SZWQiLCJwcm90b19maWVsZHMiOlsidHJhbnNsYXRpb24iLCJyb3RhdGlvbiIsIm5hbWUiXSwicHJvdG9fel9vZmZzZXQiOjB9fSx7ImlkIjo0LCJvd25lciI6ImxvY2FsIiwibmFtZSI6IkRvbWlub0JsdWUiLCJ4IjotNC43MTk0OTU1Njc4MzE2MzgsInkiOjAuMDA1MDU4MzgxMzU0MDI0NzQxLCJ6IjowLCJ5YXciOjAsIm1lc2hQYXRoIjpudWxsLCJtZXNoVXJsIjpudWxsLCJtdGxVcmwiOm51bGwsInRleHR1cmVQYXRocyI6W10sInRleHR1cmVVcmxzIjpbXSwiZm9vdHByaW50Ijp7IndpZHRoIjowLjAyLCJkZXB0aCI6MC4wNSwiaGVpZ2h0IjowLjEsInpfb2Zmc2V0IjowfSwiYmFzZUNvbG9yIjpudWxsLCJzY2FsZSI6WzEsMSwxXSwibG9jYWwiOnsiZGlyIjoiL3Jvb3QvcHJhY3RpY2Vfd3Mvb2JqZWN0cy9Eb21pbm9CbHVlIiwic2hhcGVzIjpbeyJ0eXBlIjoibWVzaCIsInNjYWxlIjpbMSwxLDFdLCJwb3MiOlswLDAsMF0sImNvbG9yIjpudWxsLCJtZXNoX3BhdGgiOiIvcm9vdC9wcmFjdGljZV93cy9vYmplY3RzL0RvbWlub0JsdWUvbWVzaGVzL2RvbWluby5vYmoiLCJtZXNoX3VybCI6Ii9sb2NhbF9vYmplY3RzLzAvRG9taW5vQmx1ZS9tZXNoZXMvZG9taW5vLm9iaiIsIm10bF91cmwiOiIvbG9jYWxfb2JqZWN0cy8wL0RvbWlub0JsdWUvbWVzaGVzL2RvbWluby5tdGwiLCJ0ZXh0dXJlX3BhdGgiOiIvcm9vdC9wcmFjdGljZV93cy9vYmplY3RzL0RvbWlub0JsdWUvbWF0ZXJpYWxzL2RvbWluby5wbmciLCJ0ZXh0dXJlX3VybCI6Ii9sb2NhbF9vYmplY3RzLzAvRG9taW5vQmx1ZS9tYXRlcmlhbHMvZG9taW5vLnBuZyJ9XSwibWFzcyI6MC4wNSwic2RmX2lubmVyIjpudWxsLCJzZGZfel9vZmZzZXQiOjAsInByb3RvX3BhdGgiOiIvcm9vdC9wcmFjdGljZV93cy9vYmplY3RzL0RvbWlub0JsdWUvRG9taW5vQmx1ZS5wcm90byIsInByb3RvX25hbWUiOiJEb21pbm9CbHVlIiwicHJvdG9fZmllbGRzIjpbInRyYW5zbGF0aW9uIiwicm90YXRpb24iLCJuYW1lIl0sInByb3RvX3pfb2Zmc2V0IjowfX1dLCJyb2JvdFBvc2UiOnsieCI6MC4wNjc1NjE5MzYwODg2NDQ5MSwieSI6LTEuNDU2MDU5NDg0MjA4MDQ0LCJ5YXciOjB9fQ== -->
+</sdf>

@@ -12,12 +12,14 @@
             <GetObjFront name="get_red_domino_front"/>
             <GoToPose name="move_to_red_domino"/>
             <ReachObj name="reach_red_domino"/>
-            <Shift name="shift" target="[0.18]"/>  
+            <!-- 約27cm手前で先に腕を下ろし、開いた指の間にドミノが入るようにまっすぐ進む。
+                 Shift / Fit2 は赤いドミノの横位置を検出できず向きがずれるため使わない -->
             <Open name="open"/>
             <Pick name="pick"/>
-            <!-- <ObjectLocation name="object_location"/> -->
             <Sleep name="sleep" time="[3]"/>
-            <Fit2 name="fit2" distance="[0.18]"/>
+            <Walk name="walk_to_domino" distance="[0.09]"/>
+            <!-- 一気に閉じるとドミノを弾くため、幅約56mmまで閉じてから掴む -->
+            <GripperAngle name="half_close" angle="[0.002]"/>
             <Close name="close"/>
             <PickUp name="pick_up"/>
             <ArmHome name="home_1"/>
