@@ -26,6 +26,9 @@
 
         <!-- 1.2 台座が見える座標へ移動し、赤い台座を認識して置く -->
  
+        <!-- 台座を正面に捉える -->
+            <SetDestination name="set_waypoint_base" value="[(2.80, 1.37, 0)]"/>
+            <GoToPose name="move_to_waypoint_base"/>
         <!-- 台座が見える座標へ移動する -->
             <SetDestination name="set_view_base" value="[(3.36, 1.37, 0)]"/>
             <GoToPose name="move_to_view_base"/>
