@@ -1,0 +1,54 @@
+<root>
+    <BehaviorTree ID="domino_red">
+        <Sequence name="main">
+
+        <!-- ARマーカーが見える位置に移動-->
+            <SetDestination name="move_to_walk" value="[(-2.0, 1.5, 180)]"/>
+            <GoToPose name="go_to_view"/>
+
+        <!-- 1.1 赤のドミノを取る                                           -->
+            <SetDetector name="set_red_domino" func_name="my_dtcs.d_red" id="None"/>
+            <Watch name="watch_red_domino"/>
+            <GetObjFront name="get_red_domino_front"/>
+            <GoToPose name="move_to_red_domino"/>
+            <ReachObj name="reach_red_domino"/>
+            <!-- 約27cm手前で先に腕を下ろし、開いた指の間にドミノが入るようにまっすぐ進む。
+                 Shift / Fit2 は赤いドミノの横位置を検出できず向きがずれるため使わない -->
+            <Open name="open"/>
+            <Pick name="pick"/>
+            <Sleep name="sleep" time="[3]"/>
+            <Walk name="walk_to_domino" distance="[0.09]"/>
+            <!-- 一気に閉じるとドミノを弾くため、幅約56mmまで閉じてから掴む -->
+            <GripperAngle name="half_close" angle="[0.002]"/>
+            <Close name="close"/>
+            <PickUp name="pick_up"/>
+            <ArmHome name="home_1"/>
+
+        <!-- 1.2 台座が見える座標へ移動し、赤い台座を認識して置く -->
+ 
+        <!-- 台座を正面に捉える -->
+            <SetDestination name="set_waypoint_base" value="[(2.80, 1.37, 0)]"/>
+            <GoToPose name="move_to_waypoint_base"/>
+        <!-- 台座が見える座標へ移動する -->
+            <SetDestination name="set_view_base" value="[(3.36, 1.37, 0)]"/>
+            <GoToPose name="move_to_view_base"/>
+
+        <!-- カメラで「赤い台座」を認識する -->
+            <SetDetector name="set_red_base" func_name="my_dtcs.d_red" id="None"/>
+            <Watch name="watch_red_base"/>
+
+        <!-- 認識した台座の手前まで移動し、距離を詰めて置く -->
+            <!-- <GetObjFront name="get_red_base_front"/>
+            <GoToPose name="move_to_red_base"/> -->
+            <!-- <ReachObj name="reach_red_base"/> -->
+            <Shift name="shift_to_base" target="[0.13]"/>
+            <Place name="place_red"/>
+            <ArmHome name="home_2"/>
+
+        <!-- 1.3 原点に戻る                                                 -->
+            <SetDestination name="set_origin" value="[(0.0, 0.0, 0)]"/>
+            <GoToPose name="return_to_origin"/>
+
+        </Sequence>
+    </BehaviorTree>
+</root>
