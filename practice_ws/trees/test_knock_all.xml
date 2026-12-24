@@ -1,0 +1,32 @@
+<root>
+  <!-- Webots用。自己位置推定済み、直立した先頭の赤が見え、前後に障害物がないこと。
+       ReachObjは深度帯を使う。Watchの成功は赤の検出であり、先頭・直立の保証ではない。 -->
+  <BehaviorTree ID="test_knock_all">
+    <Sequence name="knock_all">
+      <Stop name="stop_before_detection"/>
+      <SetDetector name="head_color" func_name="my_dtcs.d_red" id="None"/>
+      <Retry name="observe_head" num_failures="[3]">
+        <Watch name="locate_head"/>
+      </Retry>
+      <Face name="turn_toward_observation"/>
+      <Stop name="stop_after_turn"/>
+      <Retry name="verify_visible" num_failures="[3]">
+        <Watch name="observe_again"/>
+      </Retry>
+      <ReachObj name="approach_head"/>
+      <Stop name="stop_after_approach"/>
+      <Retry name="confirm_visible" num_failures="[3]">
+        <Watch name="confirm_after_approach"/>
+      </Retry>
+      <Close name="ready_close"/>
+      <Pick name="ready_lower"/>
+      <Stop name="ready_hold"/>
+      <!-- 時間制御。押し直しはしない。転倒結果は画面で確認する。 -->
+      <Mini_Walk name="knock_push" target="[3]"/>
+      <Stop name="knock_stop_contact"/>
+      <Mini_Walk name="knock_retreat" target="[-8]"/>
+      <Stop name="knock_stop_after"/>
+      <ArmHome name="knock_home"/>
+    </Sequence>
+  </BehaviorTree>
+</root>
