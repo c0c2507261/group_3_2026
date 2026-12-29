@@ -1,0 +1,150 @@
+<root>
+    <BehaviorTree ID="domino_red">
+        <Sequence name="main">
+
+        <!-- ARマーカーが見える位置に移動-->
+            <SetDestination name="move_to_walk" value="[(-2.0, 1.5, 180)]"/>
+            <GoToPose name="go_to_view"/>
+
+        <!-- 1.1 赤のドミノを取る                                           -->
+            <SetDetector name="set_red_domino" func_name="my_dtcs.d_red" id="None"/>
+            <Watch name="watch_red_domino"/>
+            <!-- GetObjFront は向きが約209度になりドミノに斜めに近づくため、
+                 ドミノ(-3.35, 1.44)の約40cm手前を向き180度で直接指定する。
+                 近すぎると ReachObj が横ずれを直しきれないため、-2.95 より奥にしない -->
+            <SetDestination name="set_red_domino_front" value="[(-2.95, 1.44, 180)]"/>
+            <GoToPose name="move_to_red_domino"/>
+            <ReachObj name="reach_red_domino"/>
+            <!-- 約27cm手前で先に腕を下ろし、開いた指の間にドミノが入るようにまっすぐ進む。
+                 Shift / Fit2 は赤いドミノの横位置を検出できず向きがずれるため使わない -->
+            <Open name="open"/>
+            <!-- ドミノ(高さ10cm、重心は底から5cm)を底から約8.5cm(重心の3.5cm上)で掴む。
+                 Walk のあとでは指先がドミノの奥の面のあたりにあり、指は厚さ2cm のドミノの奥の縁だけをつまむ。
+                 このつまむ点が重心より上にあれば、重力がドミノをまっすぐ下に吊るす向きに働く。
+                 ・以前の Pick(底から約6.7cm)では、運ぶ途中に止まった勢いでドミノが約90度回った
+                 ・重心の高さで掴んだ実行では、持ち上げるたびに傾き、運ぶ途中に横倒しになってロボットの上に落ちた
+                 ・底から7.5cm で掴んだ実行では、台座の前でその場で向きを変えたときに10〜15度傾いたままになった
+                 そこで掴む高さを上げ(先端26cm先・高さ8.5cm、グリッパーの向き97度)、
+                 Walk を 0.092 にして(0.10 だと近づきすぎて指の根元が引っかかる)ドミノを指の奥(縁ではなく厚み全体)まで入れる -->
+            <ArmAngle name="pick" j1="[0]" j2="[89]" j3="[92]" j4="[0]" j5="[-84]" j6="[0]"/>
+            <Sleep name="sleep" time="[3]"/>
+            <Walk name="walk_to_domino" distance="[0.092]"/>
+            <!-- 一気に閉じるとドミノを弾くため、幅約56mmまで閉じてから掴む -->
+            <GripperAngle name="half_close" angle="[0.002]"/>
+            <Close name="close"/>
+            <!-- Close のまま運ぶと Open しても指がなかなか開かないので、目標をドミノの幅の近くに変える -->
+            <GripperAngle name="hold" angle="[-0.003]"/>
+            <!-- 持ち上げ。PickUp は肩だけを大きく回すため、途中でグリッパーが約54度上を向き、
+                 指でつまんだ軸のまわりでドミノが振られて落ちやすい。
+                 そこで j2+j3+j5(グリッパーの向き)を掴んだときと同じ97度に保ったまま、
+                 先端を約5cmずつ真上に上げる。ArmAngle の値は関節角(度)。
+                 j3 の上限は約106度なので、途中の段は先端を1〜2cm前に出して104度に収めている。
+                 ArmAngle は腕が動き終わるまで待つので Sleep は入れない -->
+            <ArmAngle name="lift_1" j1="[0]" j2="[82]" j3="[98]" j4="[0]" j5="[-83]" j6="[0]"/>  <!-- 先端の高さ 約10cm -->
+            <ArmAngle name="lift_2" j1="[0]" j2="[59]" j3="[104]" j4="[0]" j5="[-66]" j6="[0]"/> <!-- 約15cm -->
+            <ArmAngle name="lift_3" j1="[0]" j2="[39]" j3="[104]" j4="[0]" j5="[-46]" j6="[0]"/> <!-- 約20cm -->
+            <ArmAngle name="lift_4" j1="[0]" j2="[17]" j3="[104]" j4="[0]" j5="[-24]" j6="[0]"/> <!-- 約25cm -->
+            <!-- ホーム姿勢(グリッパー100度)までの残りを2回に分け、一気に引き寄せて振らないようにする -->
+            <ArmAngle name="to_home_half" j1="[0]" j2="[-23]" j3="[106]" j4="[0]" j5="[15]" j6="[0]"/>
+            <ArmHome name="home_1"/>
+
+        <!-- 1.2 台座の奥側(+X側)へ回り込み、赤い台座を認識して置く -->
+
+        <!-- 台座を180度回したため、赤の色板は -X 側から見て一番奥(台座中心から +6cm)にある。
+             -X 側から置くには先端を約31cm先まで伸ばす必要があり(肩の関節の上限近く)、
+             ロボットも台座に当たる約1cm手前まで寄せることになる。
+             そこで台座の反対側(+X側)に回り込み、赤を一番手前の色板にして緑と同じやり方で置く。
+             地図座標では台座の中心は約 (3.54, 1.42)、赤の色板の中心は約 (3.60, 1.42)。
+             台座は高さ16mm で LiDAR に写らず、Nav2 は台座をよけない。
+             そのため台座の中心線(y 1.42)から67cm離れた y 0.75 を通って回り込む(壁までは68cm以上ある) -->
+            <SetDestination name="set_waypoint_side_w" value="[(2.80, 0.75, 0)]"/>
+            <GoToPose name="move_to_waypoint_side_w"/>
+            <SetDestination name="set_waypoint_side_e" value="[(4.33, 0.75, 90)]"/>
+            <GoToPose name="move_to_waypoint_side_e"/>
+        <!-- +X 側から台座を正面に捉える(-X 向き)。
+             GoToPose は許容誤差(0.25m)の円に入ったところで止まるので、止まる位置は左右にもずれる。
+             次の GoToPose は今の位置から目標へまっすぐ進み、目標の手前約0.25m で止まるため、
+             左右のずれは「進む距離に対する0.25m の割合」まで縮む。
+             そこで台座の中心線上の遠い位置(x 4.95、壁まで86cm)を経由し、約1m まっすぐ進ませる。
+             (4.33 を経由した実行では左右に7cm ずれ、斜め18度から置いてドミノが倒れた) -->
+            <SetDestination name="set_waypoint_base" value="[(4.95, 1.42, 180)]"/>
+            <GoToPose name="move_to_waypoint_base"/>
+        <!-- 台座が見える座標へ移動する。
+             GoToPose は目標の12〜21cm手前で止まった。目標にぴったり止まっても台座に当たらないよう、
+             ロボット中心が赤の色板の約23cm手前になる 3.83 にする
+             (ロボットの前面が台座の端に当たるのは、ロボット中心が赤の色板の約18cm手前に来たとき)。
+             近づき切れなかった分は次の Shift で詰める -->
+            <SetDestination name="set_view_base" value="[(3.83, 1.42, 180)]"/>
+            <GoToPose name="move_to_view_base"/>
+
+        <!-- カメラで「赤い台座」を認識する -->
+            <SetDetector name="set_red_base" func_name="my_dtcs.d_red" id="None"/>
+            <Watch name="watch_red_base"/>
+
+        <!-- 台座に近づく(domino_green と同じ方法)。
+             Shift は色板までの値 d が target を下回るまで進み続ける(時間切れはない)。
+             target が台座に当たる位置より手前だと台座を押し続け、車輪が空転して
+             オドメトリが狂い、自己位置推定(AMCL)が崩れる(以前の Shift 0.13 はこれで止まらなかった)。
+             1cm 近づくごとに d は約0.0066 減る。-X 側から奥の色板を見たときの値からは 0.12 で
+             約27cm手前と見込んだが、+X 側で実行すると 0.12 で約23cm手前まで寄り、
+             先端27cm で置いたドミノが色板の約4cm 奥に落ちた。そこで最後の target は 0.148(約27cm手前)にする。
+             置く位置が手前/奥にずれるときは、この値を 1cm あたり 0.0066 ずつ変える(大きくすると手前で止まる)。
+             +X 側で台座に当たるのは d 約0.09 なので、これより小さくしない。
+             Shift は色板の左右位置を測れておらず、一定の速さで曲がる(3cm 進むと約5度)。
+             1回の Shift で20cm近く進むと色板が画面から外れ、d が別の物を測って止まらなくなり、
+             その場で回り続けた(シミュレーションで確認)。
+             そこで Shift の target を0.04ずつ(約6cmずつ)下げ、その間に Face で赤の色板へ向き直す。
+             GoToPose が手前で止まっても遠くで止まっても、1回に進むのは約6cm以下になる。
+             すでに target より近いときの Shift はすぐ終わる -->
+            <Face name="face_red_base_1"/>
+            <Shift name="shift_to_base_1" target="[0.28]"/>
+            <Face name="face_red_base_2"/>
+            <Shift name="shift_to_base_2" target="[0.24]"/>
+            <Face name="face_red_base_3"/>
+            <Shift name="shift_to_base_3" target="[0.20]"/>
+            <Face name="face_red_base_4"/>
+            <Shift name="shift_to_base_4" target="[0.16]"/>
+            <Face name="face_red_base_5"/>
+            <Shift name="shift_to_base_5" target="[0.148]"/>
+            <Face name="face_red_base_6"/>
+
+        <!-- 置く(domino_green と同じ)。Place(=Pick の姿勢に一気に下ろす)はドミノを振るので使わず、
+             グリッパーの向きを掴んだときと同じ97度にして(ドミノがまっすぐ立つ)、色板の真上から真下に下ろす。
+             ドミノを指の奥まで入れたので、ドミノの中心は先端より約2cm手前にある。先端を28cm先にすると、
+             ドミノの中心はロボット中心から約26cm先(Shift のあとロボットが止まる、色板までの距離)に来る。
+             底から約8.5cmを掴んでいるので、先端の高さ 12.1cm でドミノの底がレールの上面(高さ16mm)の約2cm 上になる。
+             ここで離し、色板(高さ6mm)まで約3cm 落とす。ドミノを台座(レールや色板)に押し付けてから離した実行(3回)では、
+             ドミノが指の間に挟まり、指を開いても外れずに一緒に持ち上がった。
+             運ぶ途中にドミノが指の間で最大約9mm 下にずれるので、ずれても台座に当たらない高さで離す。
+             置く位置が手前/奥にずれるときは place_above(と place_leave)と place_down を
+             次の値に差し替える(先端の前後位置: 上の姿勢 / 下ろした姿勢 の j2, j3, j5)
+               27cm: (60, 100, -63) 高さ15cm(28cm と同じ) / (72, 100, -75) 高さ12.1cm
+               28cm: (60, 100, -63) 高さ15cm / (73, 94, -70) 高さ12.1cm  ← 今の値
+               29cm: (62, 94, -59) 高さ15cm / (74, 88, -65) 高さ12.1cm -->
+            <ArmAngle name="place_approach" j1="[0]" j2="[-23]" j3="[106]" j4="[0]" j5="[15]" j6="[0]"/>
+            <ArmAngle name="place_above" j1="[0]" j2="[60]" j3="[100]" j4="[0]" j5="[-63]" j6="[0]"/>
+            <ArmAngle name="place_down" j1="[0]" j2="[73]" j3="[94]" j4="[0]" j5="[-70]" j6="[0]"/>
+            <Open name="release_red"/>
+            <!-- Open は指が開く前に成功を返すので、開くまで待つ -->
+            <Sleep name="wait_release" time="[12]"/>
+            <ArmAngle name="place_leave" j1="[0]" j2="[60]" j3="[100]" j4="[0]" j5="[-63]" j6="[0]"/>
+            <ArmAngle name="place_back" j1="[0]" j2="[-23]" j3="[106]" j4="[0]" j5="[15]" j6="[0]"/>
+            <ArmHome name="home_2"/>
+
+        <!-- 台座から離れる。台座の近くでその場で向きを変えると、ロボットの角が台座のレールに当たる。
+             Nav2 は後ろに下がれない(min_vel_x 0)ので、Mini_Walk(1回で約3cm)を6回くり返して下がる -->
+            <Repeat name="back_off" num_success="[6]">
+                <Mini_Walk name="back_off_step" target="[-5]"/>
+            </Repeat>
+
+        <!-- 1.3 原点に戻る。台座の上を通らないよう、来た道(y 0.75)を戻る -->
+            <SetDestination name="set_return_side_e" value="[(4.33, 0.75, 180)]"/>
+            <GoToPose name="return_to_side_e"/>
+            <SetDestination name="set_return_side_w" value="[(2.80, 0.75, 180)]"/>
+            <GoToPose name="return_to_side_w"/>
+            <SetDestination name="set_origin" value="[(0.0, 0.0, 0)]"/>
+            <GoToPose name="return_to_origin"/>
+
+        </Sequence>
+    </BehaviorTree>
+</root>

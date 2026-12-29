@@ -1,0 +1,46 @@
+<root>
+  <BehaviorTree ID="place_rgb_dominoes_ordered">
+    <Sequence name="main">
+
+      <!-- 1. 赤色ドミノ（基準位置: y = 0.00） -->
+      <Sequence name="red_domino_task">
+        <SetDetector name="set_red_detector" func_name="my_dtcs.d_red" id="None" />
+        <Watch name="watch_red" />
+        <Mini_Turn name="turn_red_45deg" len="[360]" />
+        <ReachObj name="reach_red" />
+        <Open name="open_red" />
+        <Pick name="pick_red" />
+        <Close name="close_red" />
+        <GoToPose name="move_to_red_place" x="[0.0]" y="[0.0]" yaw="[0.0]" />
+        <Place name="place_red" />
+      </Sequence>
+
+      <!-- 2. 青色ドミノ（赤から y + 0.05） -->
+      <Sequence name="blue_domino_task">
+        <SetDetector name="set_blue_detector" func_name="my_dtcs.d_blue" id="None" />
+        <Watch name="watch_blue" />
+        <Mini_Turn name="turn_blue_45deg" len="[360]" />
+        <ReachObj name="reach_blue" />
+        <Open name="open_blue" />
+        <Pick name="pick_blue" />
+        <Close name="close_blue" />
+        <GoToPose name="move_to_blue_place" x="[0.0]" y="[0.05]" yaw="[0.0]" />
+        <Place name="place_blue" />
+      </Sequence>
+
+      <!-- 3. 緑色ドミノ（青からさらに y + 0.05 = 0.10） -->
+      <Sequence name="green_domino_task">
+        <SetDetector name="set_green_detector" func_name="my_dtcs.d_green" id="None" />
+        <Watch name="watch_green" />
+        <Mini_Turn name="turn_green_45deg" len="[360]" />
+        <ReachObj name="reach_green" />
+        <Open name="open_green" />
+        <Pick name="pick_green" />
+        <Close name="close_green" />
+        <GoToPose name="move_to_green_place" x="[0.0]" y="[0.10]" yaw="[0.0]" />
+        <Place name="place_green" />
+      </Sequence>
+
+    </Sequence>
+  </BehaviorTree>
+</root>

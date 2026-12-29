@@ -52,6 +52,26 @@ case "$MODE" in
     ;;
 esac
 
+# Webots が開けるのは .wbt だけ。OneStageROS(run_all) 用の .sdf / .world を渡すと、エラーも出ずに
+# 空の画面のまま止まる。同じ名前の .wbt があれば切り替え、無ければ起動前に止める
+if [[ "$WORLD_FILE" != *.wbt ]]; then
+  WBT_FILE="${WORLD_FILE%.*}.wbt"
+  if [[ ! -f "$WBT_FILE" ]]; then
+    echo "[run_all_webots] Webots では .wbt しか開けません: $WORLD_FILE" >&2
+    echo "使えるワールド:" >&2
+    ls "$HOME"/practice_ws/worlds/*.wbt >&2
+    exit 1
+  fi
+  echo "[run_all_webots] $WORLD_FILE は Webots で開けないため、$WBT_FILE を使います"
+  WORLD_FILE="$WBT_FILE"
+fi
+if [[ -f "$WORLD_FILE" ]]; then
+  WORLD_FILE="$(realpath "$WORLD_FILE")"
+elif [[ "$WORLD_FILE" == */* ]]; then  # 名前だけの指定は turtlebot3_lime_webots 内の worlds から探される
+  echo "[run_all_webots] ワールドが見つかりません: $WORLD_FILE" >&2
+  exit 1
+fi
+
 source ~/turtlebot3_ws/install/setup.bash
 source ~/webots_ws/install/setup.bash
 
